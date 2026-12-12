@@ -66,14 +66,12 @@
     <x-filament::modal
         id="global-search-modal::plugin"
         openEventName='open-global-search-modal' 
-        :attributes="new \Illuminate\View\ComponentAttributeBag([
-            'width' => $modal->getWidth()?->value ?? Filament\Support\Enums\Width::TwoExtraLarge,
-            'closeButton' => $modal->hasCloseButton(),
-            'closedByClickingAway' => $modal->isClosedByClickingAway(),
-            'closedByEscaping' => $modal->isClosedByEscaping(),
-            'autofocus' => $modal->isAutofocus(),
-            'slideOver' => $modal->isSlideOver(),
-        ])"
+        :width="$modal->getWidth()?->value ?? Filament\Support\Enums\Width::TwoExtraLarge"
+        :close-button="$modal->hasCloseButton()"
+        :closed-by-clicking-away="$modal->isClosedByClickingAway()"
+        :closed-by-escaping="$modal->isClosedByEscaping()"
+        :autofocus="$modal->isAutofocus()"
+        :slide-over="$modal->isSlideOver()"
     >
         <x-slot name="header">
             <x-global-search-modal::search.bar/>
